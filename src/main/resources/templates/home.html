@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PetCare - Home</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <img th:src="@{/images/petcarelogo.png}"
+         alt="PetCare Logo" class="logo">
+</header>
+
+<div class="home-container">
+    <!-- Left side: Cat image -->
+    <div class="image-section">
+        <img th:src="@{/images/kittenhomepage.jpg}" alt="Cute cat">
+    </div>
+
+    <!-- Right side: Welcome content -->
+    <main class="content-section">
+        <div class="welcome-content">
+            <h1>Welcome to PetCare</h1>
+
+            <p>Manage your pets and veterinary appointments
+                in one place.</p>
+
+            <div class="buttons">
+
+                <a th:href="@{/login}" class="btn">
+                    Login
+                </a>
+
+                <a th:href="@{/signup}" class="btn">
+                    Sign up
+                </a>
+
+            </div>
+        </div>
+    </main>
+</div>
+
+<footer>
+    <p>PetCare &copy; 2026</p>
+</footer>
+
+</body>
+</html>

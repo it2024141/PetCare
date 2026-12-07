@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign up</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <img th:src="@{/images/petcarelogo.png}"
+             alt="PetCare Logo" class="logo">
+    </header>
+
+    <div class="signup-page">
+
+        <div class="signup-form-container">
+
+            <a th:href="@{/}" class="back-link">
+                &larr; Back
+            </a>
+
+            <h1>Create an account</h1>
+
+            <p class="form-description">
+                Join PetCare and take care of your pets in one place.
+            </p>
+            <main>
+            <div class="buttons">
+
+                <a th:href="@{/signup/owner}" class="btn">
+                    Sign up as Owner
+                </a>
+
+                <a th:href="@{/signup/vet}" class="btn">
+                    Sign up as Vet
+                </a>
+
+            </div>
+            </main>
+            <p class="login-link">
+                Already have an account?
+                <a th:href="@{/login}">Login</a>
+            </p>
+        </div>
+    </div>
+    <footer>
+        <p>PetCare &copy; 2026</p>
+    </footer>
+</body>
+</html>
