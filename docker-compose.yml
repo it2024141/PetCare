@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: petcare-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: petcare
+      MYSQL_USER: ${DB_USERNAME:?Ορίστε το DB_USERNAME στο .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Ορίστε το DB_PASSWORD στο .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - petcare-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  petcare-db:
