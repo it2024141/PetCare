@@ -14,5 +14,135 @@
     <img th:src="@{/images/petcarelogo.png}"
          alt="PetCare Logo" class="logo">
 </header>
+
+<div class="owner-dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="owner-sidebar">
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="owner-menu">
+            <a href="#" class="active">⌂ Dashboard</a>
+            <a href="#">🐾 My Pets</a>
+            <a href="#">📅 Appointments</a>
+            <a href="#">📋 Medical History</a>
+            <a href="#">💉 Vaccinations</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#">⚙ Settings</a>
+            <a th:href="@{/logout}">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="owner-main">
+
+        <!-- HEADER -->
+        <header class="owner-header">
+
+            <div>
+                <h1>Welcome back, Maria! 👋</h1>
+                <p>Here's an overview of your pets and their care.</p>
+            </div>
+
+            <div class="owner-profile">
+                <div class="owner-avatar">M</div>
+                <div>
+                    <strong>Maria Papadopoulou</strong>
+                    <span>Pet Owner</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- QUICK ACTIONS -->
+        <h2 class="owner-section-title">Quick Actions</h2>
+
+        <section class="owner-actions">
+
+            <a href="#" class="owner-action-card">
+                <span>📅</span>
+                <h3>Book Appointment</h3>
+                <p>Schedule a visit with a veterinarian.</p>
+            </a>
+
+            <a href="#" class="owner-action-card">
+                <span>🐾</span>
+                <h3>Add New Pet</h3>
+                <p>Register a new pet to your account.</p>
+            </a>
+
+            <a href="#" class="owner-action-card">
+                <span>📋</span>
+                <h3>Medical History</h3>
+                <p>View your pets' medical records.</p>
+            </a>
+
+        </section>
+
+
+        <!-- MY PETS -->
+        <div class="section-heading">
+            <h2 class="owner-section-title">My Pets</h2>
+            <a href="#">View all →</a>
+        </div>
+
+        <section class="owner-pets">
+
+            <div class="owner-pet-card">
+                <div class="pet-image">🐶</div>
+                <div>
+                    <h3>Max</h3>
+                    <p>Dog · Golden Retriever</p>
+                    <span class="pet-status">Healthy</span>
+                </div>
+            </div>
+
+            <div class="owner-pet-card">
+                <div class="pet-image">🐱</div>
+                <div>
+                    <h3>Luna</h3>
+                    <p>Cat · Persian</p>
+                    <span class="pet-status">Healthy</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- UPCOMING APPOINTMENTS -->
+        <div class="section-heading">
+            <h2 class="owner-section-title">Upcoming Appointment</h2>
+            <a href="#">View all →</a>
+        </div>
+
+        <section class="owner-appointment">
+
+            <div class="appointment-date">
+                <strong>18</strong>
+                <span>DEC</span>
+            </div>
+
+            <div class="appointment-details">
+                <h3>Max · General Check-up</h3>
+                <p>Dr. Nikos Georgiou</p>
+                <p>10:30 AM</p>
+            </div>
+
+            <span class="appointment-status">Pending</span>
+
+        </section>
+
+    </main>
+
+</div>
+<footer>
+    <p>PetCare &copy; 2026</p>
+</footer>
 </body>
 </html>

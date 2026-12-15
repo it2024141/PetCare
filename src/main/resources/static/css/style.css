@@ -163,3 +163,399 @@ footer {
     font-size: 13px;
     margin-top: 5px;
 }
+
+
+/* ==========================
+   OWNER DASHBOARD
+========================== */
+
+.owner-dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.owner-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e8dfd6;
+}
+
+.owner-logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #795a40;
+    margin-bottom: 45px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    color: #a69a90;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-left: 12px;
+}
+
+.owner-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.owner-menu a,
+.sidebar-bottom a {
+    text-decoration: none;
+    color: #75675d;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.owner-menu a:hover,
+.owner-menu a.active,
+.sidebar-bottom a:hover {
+    background-color: #cbe2f4;
+    color: #207eaf;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* MAIN */
+
+.owner-main {
+    flex: 1;
+    padding: 35px 45px;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-width: 0;
+}
+
+/* HEADER */
+
+.owner-header {
+    background: transparent;
+    color: #3c3027;
+    padding: 0;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.owner-header h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.owner-header p {
+    color: #8d8178;
+    font-size: 14px;
+}
+
+.owner-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.owner-profile strong,
+.owner-profile span {
+    display: block;
+}
+
+.owner-profile strong {
+    font-size: 14px;
+}
+
+.owner-profile span {
+    color: #8d8178;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.owner-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background-color: #E5D3C2;
+    color: #795a40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* BANNER */
+
+.owner-banner {
+    background-color: #795a40;
+    color: white;
+    border-radius: 14px;
+    padding: 30px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.owner-banner h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.owner-banner p {
+    color: #f0e5dc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.banner-pets {
+    font-size: 55px;
+}
+
+/* SECTION TITLES */
+
+.owner-section-title {
+    font-size: 19px;
+    color: #49352a;
+    margin-bottom: 17px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-heading a {
+    color: #946044;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+/* QUICK ACTIONS */
+
+.owner-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.owner-action-card {
+    background-color: white;
+    border: 1px solid #eadfd5;
+    border-radius: 12px;
+    padding: 22px;
+    text-decoration: none;
+    color: #3c3027;
+    transition: 0.2s;
+}
+
+.owner-action-card:hover {
+    transform: translateY(-3px);
+    border-color: #b98261;
+}
+
+.owner-action-card span {
+    font-size: 27px;
+}
+
+.owner-action-card h3 {
+    font-size: 15px;
+    margin: 14px 0 7px;
+}
+
+.owner-action-card p {
+    color: #92867d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* PETS */
+
+.owner-pets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.owner-pet-card {
+    background-color: white;
+    border: 1px solid #eadfd5;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.pet-image {
+    width: 70px;
+    height: 70px;
+    background-color: #f2e7dc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    flex-shrink: 0;
+}
+
+.owner-pet-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.owner-pet-card p {
+    color: #92867d;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.pet-status {
+    color: #64805e;
+    background-color: #edf3e9;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* APPOINTMENTS */
+
+.owner-appointment {
+    background-color: white;
+    border: 1px solid #eadfd5;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.appointment-date {
+    background-color: #f2e7dc;
+    color: #795a40;
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+.appointment-date strong {
+    display: block;
+    font-size: 23px;
+}
+
+.appointment-date span {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.appointment-details {
+    flex: 1;
+}
+
+.appointment-details h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.appointment-details p {
+    color: #92867d;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.appointment-status {
+    background-color: #fff3dc;
+    color: #a47730;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .owner-sidebar {
+        width: 190px;
+    }
+
+    .owner-main {
+        padding: 25px;
+    }
+
+    .owner-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .owner-dashboard {
+        flex-direction: column;
+    }
+
+    .owner-sidebar {
+        width: auto;
+        padding: 15px;
+    }
+
+    .owner-logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .owner-menu {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .owner-menu a {
+        white-space: nowrap;
+    }
+
+    .owner-main {
+        padding: 22px 16px;
+    }
+
+    .owner-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .owner-banner {
+        padding: 23px;
+    }
+
+    .banner-pets {
+        display: none;
+    }
+
+    .owner-actions,
+    .owner-pets {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-appointment {
+        flex-wrap: wrap;
+    }
+}
