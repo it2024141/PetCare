@@ -8,7 +8,7 @@ import java.util.Optional;
 // Αναλαμβάνει την επικοινωνία με τη βάση δεδομένων
 public interface UserRepository extends JpaRepository<User, Long> { // Long για το userId
 
-    Optional<User> findByEmail(String email); // optional γιατί μπορεί να μην υπάρχει ο χρήστης
-
+    Optional<User> findByUsernameOrEmail(String username, String email); // optional γιατί μπορεί να μην υπάρχει ο χρήστης
     boolean existsByEmail(String email);
+    boolean existsByUsername(String username);
 }

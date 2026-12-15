@@ -22,13 +22,13 @@ public class DataInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         createUserIfMissing("Maria", "Papadopoulou", "owner@petcare.test",
-                "6900000001", "demo12345", UserRole.OWNER);
+                "6900000001", "mariapap", "demo12345", UserRole.OWNER);
         createUserIfMissing("Nikos", "Georgiou", "vet@petcare.test",
-                "6900000002", "demo12345", UserRole.VET);
+                "6900000002", "nikos1", "demo12345", UserRole.VET);
     }
 
     private void createUserIfMissing(String firstName, String lastName, String email,
-                                     String phone, String rawPassword, UserRole role) {
+                                     String phoneNumber, String username, String rawPassword, UserRole role) {
         if (userRepository.existsByEmail(email)) {
             return; //υπάρχει ήδη, δεν το ξαναδημιουργούμε
         }
@@ -36,7 +36,8 @@ public class DataInitializer implements ApplicationRunner {
         user.setFirstName(firstName);
         user.setLastName(lastName);
         user.setEmail(email);
-        user.setPhoneNumber(phone);
+        user.setPhoneNumber(phoneNumber);
+        user.setUsername(username);
         user.setPassword(passwordEncoder.encode(rawPassword));
         user.setRole(role);
         userRepository.save(user);

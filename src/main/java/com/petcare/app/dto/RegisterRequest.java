@@ -27,6 +27,11 @@ public class RegisterRequest {
             message = "Phone number must contain exactly 10 digits")
     private String phoneNumber;
 
+    @NotBlank(message = "Username is required")
+    @Size(min = 3, max = 30,
+            message = "Username must contain between 3 and 30 characters")
+    private String username;
+
     @NotBlank(message = "Password is required")
     @Size(min = 8, max = 72,
             message = "Password must contain between 8 and 72 characters")
@@ -66,6 +71,14 @@ public class RegisterRequest {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getPassword() {

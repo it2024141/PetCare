@@ -20,7 +20,9 @@ public class SecurityConfig {
                         "/signup",
                         "/signup/**",
                         "/css/**",
-                        "/images/**"
+                        "/images/**",
+                        "/owner/**",
+                        "/vet/**"
                 ).permitAll()
                 .anyRequest().authenticated()
         );

@@ -26,8 +26,11 @@ public class UserServiceImpl implements UserService {
         // Check if the email already exists
         String email = request.getEmail().trim().toLowerCase();
 
-        if (userRepository.existsByEmail(email)) {
-            throw new IllegalArgumentException("Email is already registered");
+        // Check if the username already exists
+        String username = request.getUsername().trim().toLowerCase();
+
+        if (userRepository.existsByEmail(email) || userRepository.existsByUsername(username)) {
+            throw new IllegalArgumentException("Email/Username is already registered");
         }
 
         // Check if passwords match
@@ -42,6 +45,7 @@ public class UserServiceImpl implements UserService {
         user.setLastName(request.getLastName().trim());
         user.setEmail(email);
         user.setPhoneNumber(request.getPhoneNumber().trim());
+        user.setUsername(username);
 
         // Encrypt the password
         user.setPassword(passwordEncoder.encode(request.getPassword()));

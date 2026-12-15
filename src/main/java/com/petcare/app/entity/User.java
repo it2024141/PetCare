@@ -25,6 +25,9 @@ public class User {
     @Column(name = "phoneNumber", nullable = false, length = 20)
     private String phoneNumber;
 
+    @Column (name = "username", nullable = false, unique = true, length = 30)
+    private String username;
+
     @Column(name = "password", nullable = false, length = 255)
     private String password;
 
@@ -76,6 +79,10 @@ public class User {
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
+
+    public String getUsername() { return username; }
+
+    public void setUsername(String username) { this.username = username; }
 
     public String getPassword() {
         return password;
