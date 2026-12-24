@@ -32,6 +32,7 @@ public class RegisterRequest {
             message = "Username must contain between 3 and 30 characters")
     private String username;
 
+    private String licenseNumber;
     @NotBlank(message = "Password is required")
     @Size(min = 8, max = 72,
             message = "Password must contain between 8 and 72 characters")
@@ -71,6 +72,14 @@ public class RegisterRequest {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public String getLicenseNumber() {
+        return licenseNumber;
+    }
+
+    public void setLicenseNumber(String licenseNumber) {
+        this.licenseNumber = licenseNumber;
     }
 
     public String getUsername() {

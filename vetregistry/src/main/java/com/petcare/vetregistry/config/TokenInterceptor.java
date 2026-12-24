@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-import java.io.IOException;
+import com.petcare.vetregistry.web.rest.error.UnauthorizedException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
@@ -25,21 +25,16 @@ public class TokenInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
-                             Object handler) throws IOException {
+                             Object handler) {
 
         String header = request.getHeader("Authorization");
 
         boolean valid = header != null
                 && MessageDigest.isEqual(header.getBytes(StandardCharsets.UTF_8), expectedHeader);
 
-        if (valid) {
-            return true; // το αίτημα συνεχίζει προς τον controller
+        if (!valid) {
+            throw new UnauthorizedException("Missing or invalid service token");
         }
-
-        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);   // 401
-        response.setHeader("WWW-Authenticate", "Bearer");
-        response.setContentType("application/json");
-        response.getOutputStream().write("{\"error\":\"unauthorized\"}".getBytes(StandardCharsets.UTF_8));
-        return false; // σταματά εδώ, ο controller δεν εκτελείται
+        return true;
     }
 }

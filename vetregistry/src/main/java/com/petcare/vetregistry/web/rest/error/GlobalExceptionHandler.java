@@ -4,6 +4,7 @@ import com.petcare.vetregistry.core.service.exception.LicenseNotFoundException;
 import com.petcare.vetregistry.core.service.exception.VerificationConflictException;
 import com.petcare.vetregistry.core.service.exception.VerificationRejectedException;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -56,6 +57,13 @@ public class GlobalExceptionHandler {
         return build(400, "Bad Request", e.getMessage(), request);
     }
 
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ApiError> unauthorized(UnauthorizedException e, HttpServletRequest request) {
+        ApiError body = new ApiError(Instant.now(), 401, "Unauthorized", e.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(401)
+                .header(HttpHeaders.WWW_AUTHENTICATE, "Bearer")
+                .body(body);
+    }
     private ResponseEntity<ApiError> build(int status, String error, String message, HttpServletRequest request) {
         ApiError body = new ApiError(Instant.now(), status, error, message, request.getRequestURI());
         return ResponseEntity.status(status).body(body);

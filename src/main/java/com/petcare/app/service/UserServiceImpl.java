@@ -29,8 +29,8 @@ public class UserServiceImpl implements UserService {
         // Check if the username already exists
         String username = request.getUsername().trim().toLowerCase();
 
-        if (userRepository.existsByEmail(email) || userRepository.existsByUsername(username)) {
-            throw new IllegalArgumentException("Email/Username is already registered");
+        if (userRepository.existsByEmail(email)) {
+            throw new IllegalArgumentException("Email is already registered");
         }
 
         // Check if passwords match
