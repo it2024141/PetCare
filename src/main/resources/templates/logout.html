@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log out | PetCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<main class="card compact">
+    <section>
+        <img class="logo" th:src="@{/images/petcarelogo.png}" alt="PetCare">
+        <h1>Log out?</h1>
+        <p>Confirm to end your PetCare session.</p>
+        <form method="post" th:action="@{/logout}">
+            <button type="submit">Log out</button>
+        </form>
+        <p class="bottom"><a th:href="@{/}">Back to home</a></p>
+    </section>
+</main>
+</body>
+</html>

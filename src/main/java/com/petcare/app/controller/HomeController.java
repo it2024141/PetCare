@@ -18,6 +18,11 @@ public class HomeController {
         return "login";
     }
 
+    @GetMapping("/logout")
+    public String confirmLogout() {
+        return "logout";
+    }
+
     @GetMapping("/signup")
     public String signup() {
         return "signup";

@@ -1,14 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | PetCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
-
-<h1>Login Page</h1>
-
-<a th:href="@{/}">Back to Home</a>
-
+<body class="auth-page">
+<main class="card">
+    <img class="photo" th:src="@{/images/kittenhomepage.jpg}" alt="">
+    <section>
+        <a th:href="@{/}"><img class="logo" th:src="@{/images/petcarelogo.png}" alt="PetCare home"></a>
+        <h1>Welcome back</h1>
+        <p>Log in to your PetCare account.</p>
+        <p class="error" role="alert" th:if="${param.error != null}">Incorrect email or password. Please try again.</p>
+        <p class="notice" role="status" th:if="${param.logout != null}">You’re logged out.</p>
+        <p class="notice" role="status" th:if="${successMessage != null}" th:text="${successMessage}"></p>
+        <form method="post" th:action="@{/login}">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit">Log in</button>
+        </form>
+        <p class="bottom">New to PetCare? <a th:href="@{/signup}">Create an account</a></p>
+    </section>
+</main>
 </body>
 </html>
